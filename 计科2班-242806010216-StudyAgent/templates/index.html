@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyAgent · 智能学习助理</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">SA</div>
+        <div>
+          <h1>StudyAgent</h1>
+          <p>基于大语言模型与真实工具调用的学习助理</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="modePill" class="mode-pill">执行模式</span>
+        <button id="resetBtn" class="btn ghost" type="button">新会话</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="card">
+          <h2>运行状态</h2>
+          <div class="kv"><span>基准日期</span><b id="todayText">加载中</b></div>
+          <div class="kv"><span>执行模式</span><b id="modeText">读取中</b></div>
+          <div class="kv"><span>模型</span><b id="modelText">读取中</b></div>
+          <p class="tiny">密钥仅从本地 <code>.env</code> 的 <code>LLM_API_KEY</code> 读取，未配置时自动使用离线规划器。</p>
+        </section>
+
+        <section class="card">
+          <h2>数据库概览</h2>
+          <div class="stats">
+            <div class="stat"><b id="aTotal">-</b><span>课程作业</span></div>
+            <div class="stat"><b id="tTotal">-</b><span>全部待办</span></div>
+            <div class="stat"><b id="tDone">-</b><span>已完成</span></div>
+          </div>
+          <div class="tiny" id="dbHint">SQLite 真实数据</div>
+        </section>
+
+        <section class="card">
+          <h2>可用工具</h2>
+          <ul class="tools">
+            <li><code>get_assignments</code><span>查询课程作业与截止日期</span></li>
+            <li><code>get_tasks</code><span>查询待办、状态与优先级</span></li>
+            <li><code>create_task</code><span>确认后写入待办并返回任务 ID</span></li>
+          </ul>
+          <p class="tiny warn">写入操作默认拦截为“待确认草案”，未经你确认不会写库。</p>
+        </section>
+
+        <section class="card">
+          <h2>示例任务</h2>
+          <div class="chips">
+            <button class="chip" type="button" data-q="下周哪些课程有作业到期？">下周作业到期</button>
+            <button class="chip" type="button" data-q="查看我已有的全部待办">查看全部待办</button>
+            <button class="chip" type="button" data-q="我每天可学习2小时，帮我制定下周学习计划">生成下周计划</button>
+            <button class="chip" type="button" data-q="为软件工程作业创建待办">创建待办（需确认）</button>
+            <button class="chip" type="button" data-q="查找“数据结构”的未提交作业">查询数据结构作业</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="chat-panel">
+        <div class="chat-head">
+          <div>
+            <h2>对话</h2>
+            <p>查询 → 分析 → 用户确认 → 真实写入，工具轨迹全程可追踪</p>
+          </div>
+          <span class="badge">SQLite</span>
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <div class="composer-wrap">
+          <form id="composer" class="composer">
+            <textarea id="input" rows="1" placeholder="例如：我每天可学习2小时，帮我查看下周作业并制定计划"></textarea>
+            <button id="sendBtn" class="btn primary" type="submit">发送</button>
+          </form>
+          <p class="hint">Enter 发送 · Shift + Enter 换行 · 工具真实执行 · 写入必须确认</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      计科2班 · 242806010216 · 陈嘉宏 · 软件工程实验三
+    </footer>
+  </div>
+
+  <script src="../static/app.js"></script>
+</body>
+</html>
